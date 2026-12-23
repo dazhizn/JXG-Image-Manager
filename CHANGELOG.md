@@ -11,6 +11,16 @@
 **JXG Image Manager** · JXG Image 管理  
 开发者：JxgAI · 觉醒谷创始人：大智
 
+## [3.0.5] - 2026-12-23
+
+社区目录审核修复版：清除 CSS `:has` 警告并满足英文 README 要求。
+
+### 修复
+
+- **CSS 兼容性**：移除 `styles.css` 中的 4 处 `:has()` 选择器（社区审核 CSS Lint 警告），改为在弹窗打开时给弹窗容器添加 `jxg-dialog` 类，并用 `.modal.jxg-dialog` 设定宽度。
+- **README 英文主页**：`README.md` 改为英文主页，中文版移至 `README.zh-CN.md`，满足 Obsidian 社区目录“README 必须包含英文说明”的要求；同步更新语言导航与校验脚本。
+- **版本**：`manifest.json`、`package.json`、`package-lock.json`、`versions.json` 与中英文 README 统一为 `3.0.5`。
+
 ## [3.0.4] - 2026-12-23
 
 上架前修复与规范版：修复设置页品牌卡片样式，统一界面显示名，规范命令 ID 与许可说明。

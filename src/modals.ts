@@ -100,12 +100,15 @@ export class TextChoiceModal<T extends string> extends FuzzySuggestModal<T> {
 }
 
 export class ConfirmModal extends Modal {
+	private resolved = false;
+
 	constructor(
 		app: App,
 		private readonly title: string,
 		private readonly message: string,
 		private readonly confirmText: string,
 		private readonly onConfirm: () => void,
+		private readonly onCancel?: () => void,
 	) {
 		super(app);
 	}
@@ -116,15 +119,40 @@ export class ConfirmModal extends Modal {
 		contentEl.createEl('h2', { text: this.title });
 		contentEl.createEl('p', { text: this.message });
 		new Setting(contentEl)
-			.addButton((button) => button.setButtonText('取消').onClick(() => this.close()))
+			.addButton((button) => button.setButtonText('取消').onClick(() => this.dismiss()))
 			.addButton((button) => {
 				button.setButtonText(this.confirmText).onClick(() => {
+					this.resolved = true;
 					this.onConfirm();
 					this.close();
 				});
 				button.buttonEl.addClass('mod-warning');
 			});
 	}
+
+	onClose(): void {
+		if (!this.resolved) {
+			this.resolved = true;
+			this.onCancel?.();
+		}
+		this.contentEl.empty();
+	}
+
+	private dismiss(): void {
+		if (this.resolved) {
+			return;
+		}
+		this.resolved = true;
+		this.onCancel?.();
+		this.close();
+	}
+}
+
+/** 以 Promise 形式弹出确认框，供需要 await 用户决定的异步流程使用。 */
+export function confirmAction(app: App, title: string, message: string, confirmText = '确认'): Promise<boolean> {
+	return new Promise((resolve) => {
+		new ConfirmModal(app, title, message, confirmText, () => resolve(true), () => resolve(false)).open();
+	});
 }
 
 export class CategoryEditModal extends Modal {
@@ -147,6 +175,7 @@ export class CategoryEditModal extends Modal {
 	}
 
 	onOpen(): void {
+		this.modalEl.addClass('jxg-dialog');
 		this.render();
 	}
 
@@ -225,6 +254,7 @@ export class BatchIndexModal extends Modal {
 	}
 
 	onOpen(): void {
+		this.modalEl.addClass('jxg-dialog');
 		this.render();
 	}
 
@@ -391,6 +421,7 @@ export class ImageInsertModal extends Modal {
 
 	onOpen(): void {
 		this.modalEl.addClass('jxg-insert-modal');
+		this.modalEl.addClass('jxg-dialog');
 		this.render();
 		// Obsidian 打开弹窗后会自动聚焦第一个表单控件（此处为「对齐方式」下拉框）；
 		// 等初始聚焦完成后把焦点移到弹窗容器，避免下拉框默认处于选中态。
@@ -790,6 +821,7 @@ export class MetadataModal extends Modal {
 	}
 
 	onOpen(): void {
+		this.modalEl.addClass('jxg-dialog');
 		const { contentEl } = this;
 		contentEl.empty();
 		contentEl.addClass('jxg-image-modal');

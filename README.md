@@ -1,181 +1,172 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.4-blue?style=flat-square" alt="Version">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="开源协议">
+  <img src="https://img.shields.io/badge/version-3.0.5-blue?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License">
 </p>
 
 <h1 align="center">JXG Image Manager</h1>
 
-[English](./README.en.md) · 简体中文
+English · [Chinese (Simplified)](./README.zh-CN.md)
 
-<p align="center"><strong>JXG Image 管理</strong></p>
-
-<p align="center">在 Obsidian 中按分类、关键词和元数据整理图片，并以自定义 HTML+CSS 格式添加到笔记。</p>
+<p align="center">Organize images in Obsidian by category, keyword, and metadata — and add them to notes with custom HTML+CSS formatting.</p>
 
 ---
 
 **JXG Image Manager**  
-JXG Image 管理  
-开发者：JxgAI  
-觉醒谷创始人：大智  
+Developer: JxgAI  
 
-正式版本：**3.0.4** · Git Tag：`3.0.4`  
-仓库：https://github.com/dazhizn/jxg-image-manager
+Release: **3.0.5** · Git Tag: `3.0.5`  
+Repository: https://github.com/dazhizn/jxg-image-manager
 
-## 目录
+## Contents
 
-- [功能概览](#功能概览)
-- [截图](#截图)
-- [安装](#安装)
-- [快速开始](#快速开始)
-- [设置项](#设置项)
-- [命令](#命令)
-- [侧边栏管理](#侧边栏管理)
-- [图片参数设置](#图片参数设置)
-- [元数据格式](#元数据格式)
-- [版本与更新日志](#版本与更新日志)
-- [开发](#开发)
-- [隐私说明](#隐私说明)
-- [版权与协议](#版权与协议)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Settings](#settings)
+- [Commands](#commands)
+- [Sidebar Manager](#sidebar-manager)
+- [Image Parameters](#image-parameters)
+- [Metadata Format](#metadata-format)
+- [Version & Changelog](#version--changelog)
+- [Development](#development)
+- [Privacy](#privacy)
+- [License & Attribution](#license--attribution)
 
-## 功能概览
+## Features
 
-- **多分类管理** — 每个分类拥有独立图片文件夹和 JSON 元数据文件。
-- **自动捕获新图片** — 监听 Vault 中新增图片，引导选择分类并填写元数据。
-- **自动移动图片** — 保存元数据时将图片移入分类文件夹，支持重名策略配置。
-- **JSON 数据库与索引** — 以 Vault 相对路径为键存储元数据，维护全局索引 `_images/jxg_image_index.json`。
-- **两级分类文件夹视图** — 外层展示分类文件夹卡片（封面、名称、数量），点击进入图片列表；搜索跨分类展示结果。
-- **笔记图片联动高亮** — 点击笔记图片或把光标移入图片引用，侧边栏自动定位并高亮对应分类与图片卡片。
-- **关键词多色标签** — 图片卡片按关键词自动分配颜色（类 HTML 语法高亮），深浅主题自适应。
-- **批量操作与批量索引** — 多选图片批量移动/删除，右键文件夹批量建立索引并编辑关键词、描述、名称。
-- **图片参数设置** — 对齐、宽高、比例、外边距/内边距、边框、替代文本，支持单位智能补全、即时预览与语法着色的 HTML 输出。
-- **参数记忆与修改模式** — 再次点击同一图片的「添加」可回填最近一次完整参数并原位更新 HTML 块；参数按图片路径持久化，移动或重命名时自动迁移。
-- **拖拽移动 HTML 图片块** — 在笔记中拖动已渲染图片可整体移动 HTML 块并保留全部样式，支持边缘自动滚动与拖拽中滚轮滚动，不产生原始图片嵌入。
-- **一致性维护与导出** — 跟踪重命名、移动、删除事件；支持将元数据复制为 Markdown 表格或 JSON。
+- **Multi-category management** — Each category has its own image folder and JSON metadata file.
+- **Auto-capture new images** — Detects new images in the vault and guides category selection and metadata entry.
+- **Auto-move images** — Moves images into their category folder on save, with configurable name-conflict handling.
+- **JSON database and index** — Keys metadata by vault-relative path and maintains `_images/jxg_image_index.json`.
+- **Two-level category folders** — Category folder cards (cover, name, count) on the outer view; click to open the image list, with cross-category search.
+- **Note-to-sidebar highlight sync** — Click an image in a note or move the cursor into an image reference to locate and highlight its category and image card.
+- **Auto-colored keyword tags** — Syntax-highlight-style colors assigned per keyword, adaptive to light and dark themes.
+- **Batch operations and bulk indexing** — Multi-select move/delete, plus bulk indexing from the file explorer context menu.
+- **Image parameters** — Alignment, width/height, aspect ratio, margins, padding, borders, alt text, smart unit completion, live preview, and syntax-highlighted HTML output.
+- **Remembered parameters and edit mode** — Clicking **Add** again on the same image restores its last full parameters and updates the existing HTML block in place; parameters persist per image path and migrate on rename/move.
+- **Drag to reposition** — Drag a rendered plugin image in a note to move the entire HTML block with all styles preserved; edge auto-scroll and wheel scrolling are supported, with no raw image embed created.
+- **Consistency maintenance and export** — Tracks rename/move/delete events; exports metadata as Markdown tables or JSON.
 
-## 截图
+## Screenshots
 
-### 侧边栏管理
+### Sidebar Manager
 
-![侧边栏管理](assets/screenshots/sidebar-manager.png)
+![Sidebar Manager](assets/screenshots/sidebar-manager.png)
 
-### 图片参数设置
+### Image Parameters
 
-![图片参数设置](assets/screenshots/image-parameters.png)
+![Image Parameters](assets/screenshots/image-parameters.png)
 
-## 安装
+## Installation
 
-### 手动安装
+1. Download `main.js`, `manifest.json`, and `styles.css` from the [3.0.5 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.5).
+2. Copy them into `<Vault>/.obsidian/plugins/jxg-image-manager/`.
+3. Reload Obsidian and enable **JXG Image Manager** in **Settings → Community plugins**.
 
-1. 从 [3.0.4 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.4) 下载 `main.js`、`manifest.json`、`styles.css`。
-2. 复制到 `<Vault>/.obsidian/plugins/jxg-image-manager/`。
-3. 重启 Obsidian，在「设置 → 第三方插件」中启用 **JXG Image Manager**。
+The plugin ID is `jxg-image-manager`.
 
-插件 ID 为 `jxg-image-manager`。
+## Quick Start
 
-## 快速开始
+1. Click the ribbon icon or run **Open image manager** from the command palette.
+2. Under **Settings → Metadata**, review the default category or add new ones.
+3. Drop or paste an image into the vault, choose a category, and fill in metadata.
+4. Open the category folder in the sidebar and click **Add** on an image card to insert it with custom formatting.
 
-1. 启用后点击左侧 Ribbon 图标，或运行命令「打开 JXG Image Manager」。
-2. 在「设置 → 元数据」中查看默认分类或新增分类（图片文件夹与元数据路径会自动对应）。
-3. 将图片拖入 Vault，按提示选择分类并填写文件名、描述、关键词。
-4. 保存后图片自动移入分类文件夹；在侧边栏点击分类文件夹即可查看图片卡片。
-5. 点击卡片上的「添加」，设置参数后插入到当前笔记光标处。
+## Settings
 
-## 设置项
+| Setting | Description | Default |
+|---------|-------------|---------|
+| **Watched image extensions** | Comma-separated list | `png, jpg, jpeg, gif, svg, webp, bmp` |
+| **Force category selection on add** | Always prompt for category when adding | On |
+| **Name-conflict strategy** | Duplicate-name handling on move | Append number suffix |
+| **Clean up empty directories** | Delete empty source folders after move | On |
+| **Custom metadata fields** | Extra fields per image, comma-separated | — |
+| **Sub-categories** | Add / edit / delete categories with custom image and metadata paths | Default category protected |
 
-| 设置 | 说明 | 默认值 |
-|------|------|--------|
-| **监视的图片扩展名** | 逗号分隔 | `png, jpg, jpeg, gif, svg, webp, bmp` |
-| **添加图片时强制选择分类** | 每次添加图片都弹出分类选择 | 开启 |
-| **移动图片时的重名策略** | 自动添加数字后缀 / 覆盖 / 询问用户 | 自动添加数字后缀 |
-| **删除移动后留下的空目录** | 移动后清理原空目录 | 开启 |
-| **自定义元数据字段** | 每张图片的额外字段，逗号分隔 | — |
-| **子分类** | 新增 / 编辑 / 删除分类及其图片文件夹、元数据路径 | 默认分类受保护 |
+## Commands
 
-## 命令
+| Command | Description |
+|---------|-------------|
+| **Open image manager** | Open the sidebar manager view |
+| **Add image metadata** | Manually pick an image and enter metadata |
+| **Add metadata for images in current note** | Process image links from the active note / selection |
+| **Edit current image metadata** | Edit metadata when the active file is an image |
+| **Move image to other category** | Migrate an image to another category |
+| **Rescan all categories consistency** | Check folders and JSON; clean up stale records |
+| **Copy metadata as text** | Copy selected scope as Markdown table or JSON |
+| **Scan unclassified images** | Find images not yet managed by any category |
+| **Format inserted image** | Adjust formatting of an existing HTML image block |
 
-| 命令 | 说明 |
-|------|------|
-| **打开 JXG Image Manager** | 打开侧边栏管理视图 |
-| **添加图片元数据** | 手动选择图片并录入元数据 |
-| **为当前笔记中的图片添加元数据** | 提取当前笔记或选区中的图片链接并处理 |
-| **编辑当前图片的元数据** | 活动文件为图片时编辑其元数据 |
-| **移动图片到其他分类** | 选择图片并迁移到目标分类 |
-| **重新扫描所有分类的一致性** | 检查分类文件夹与 JSON，清理失效记录 |
-| **复制元数据为纯文本** | 选择范围与格式后复制到剪贴板 |
-| **扫描未分类图片** | 找出尚未被任何分类管理的图片 |
-| **修改已插入图片格式** | 选中或定位到已插入的 HTML 图片块并调整格式 |
+## Sidebar Manager
 
-## 侧边栏管理
+- **Two-level category folders** — Outer folder cards, inner image list with **← Back to categories**; search spans all categories.
+- **Sticky top bar** — Brand header, search, keyword dropdown, refresh / new category / batch actions.
+- **Filtering** — Filename or description search; keyword dropdown applies immediately.
+- **Card view** — Thumbnail, filename, category, path, description, and auto-colored keyword tags.
+- **Actions** — Add (with formatting / edit), edit, move, delete, right-click menu, and batch operations.
+- **Highlight sync** — Note images and sidebar cards locate and highlight each other.
+- **Folder sync** — Deleting a folder in the file explorer removes its category.
 
-- **两级分类文件夹** — 外层显示分类文件夹卡片，点击进入分类图片列表，使用「← 返回分类」回到外层；外层搜索跨分类展示结果。
-- **固定顶栏** — 品牌标题、搜索框、关键词下拉、刷新/新建分类/批量操作固定在顶部。
-- **筛选与搜索** — 按文件名或描述搜索；关键词下拉选中即应用。
-- **卡片视图** — 缩略图、文件名、分类、路径、描述与自动多色关键词标签。
-- **卡片操作** — 添加（带格式/修改）、编辑、移动分类、删除图片；支持右键菜单与多选批量操作。
-- **联动高亮** — 笔记图片与侧边栏分类/图片卡片双向定位，带描边与脉冲提示。
-- **目录联动** — 在文件列表删除文件夹时同步移除对应分类。
+## Image Parameters
 
-## 图片参数设置
+Click **Add** on an image card to open the parameters dialog:
 
-点击卡片上的「添加」打开参数弹窗：
+- **Size & alignment** — Left / Center / Right, width and height, keep aspect ratio; plain numbers get units automatically.
+- **Spacing** — Margin and padding split into vertical / horizontal fields.
+- **Border** — Style (none / solid / dashed / dotted), width, color; unavailable fields are disabled.
+- **Live preview & HTML output** — Real-time preview and syntax-highlighted `div > img` code.
 
-- **尺寸与对齐** — 左/中/右，宽度、高度、按比例缩放；只输入数字时自动补全单位。
-- **间距** — 外边距、内边距按「上下 / 左右」分别设置。
-- **边框** — 样式（无边框/实线/虚线/点线）、宽度、颜色；条件置灰不可用字段。
-- **即时预览与 HTML 输出** — 实时预览效果，输出带编辑器同款语法着色的 `div > img` 代码。
-
-生成的 HTML 按独立块插入最近可用的 Markdown 光标位置，无需额外回车即可渲染：
+The generated HTML is inserted as its own block at the last active Markdown cursor position (renders immediately, no extra Enter needed):
 
 ```html
-<div style="text-align: center;"><img src="_images/sunset.jpg" data-jxg-image-src="_images/sunset.jpg" alt="日落" style="max-width: 100%; width: 320px; height: auto; margin: 8px 0; padding: 0;"></div>
+<div style="text-align: center;"><img src="_images/sunset.jpg" data-jxg-image-src="_images/sunset.jpg" alt="sunset" style="max-width: 100%; width: 320px; height: auto; margin: 8px 0; padding: 0;"></div>
 ```
 
-再次点击该图片的「添加」进入「修改图片格式」，回填最近一次完整参数并原位替换；也可以将光标放在 HTML 块内，运行命令「修改已插入图片格式」。
+Clicking **Add** again on that image opens **Edit image format** with the last full parameters pre-filled and replaces the existing HTML block in place. You can also place the cursor inside the HTML block and run **Format inserted image**.
 
-## 元数据格式
-
-每个分类对应一个 JSON 文件：
+## Metadata Format
 
 ```json
 {
   "Photos/Landscape/sunset.jpg": {
-    "fileName": "海边日落",
-    "description": "这是一张在海边拍摄的日落照片。",
-    "keywords": ["日落", "海边", "摄影"],
+    "fileName": "Sunset Over the Ocean",
+    "description": "A beautiful sunset captured at the beach.",
+    "keywords": ["sunset", "ocean", "photography"],
     "dateAdded": "2026-06-12T10:30:00.000Z",
     "lastModified": "2026-06-12T10:30:00.000Z",
     "customFields": {
-      "来源": "相机导入"
+      "source": "Camera import"
     }
   }
 }
 ```
 
-写入前自动备份为同路径 `.bak` 文件。
+A `.bak` backup is written before each JSON update.
 
-## 版本与更新日志
+## Version & Changelog
 
-正式版本：**3.0.4**（Git Tag `3.0.4`）。  
-完整变更见 [CHANGELOG.md](CHANGELOG.md)。
+Release: **3.0.5** (Git Tag `3.0.5`).  
+See [CHANGELOG.md](CHANGELOG.md) for full details.
 
-## 开发
+## Development
 
 ```bash
 npm install
-npm run dev        # 监听构建
-npm run typecheck  # 仅类型检查
-npm run build      # 生产构建
-npm run lint       # 代码检查
-npm run verify     # 交付物自检
+npm run dev        # watch build
+npm run typecheck  # type check only
+npm run build      # production build
+npm run lint       # lint
+npm run verify     # verify release artifacts
 ```
 
-发布产物：`main.js`、`manifest.json`、`styles.css`。
+Release artifacts: `main.js`, `manifest.json`, `styles.css`.
 
-## 隐私说明
+## Privacy
 
-插件完全本地运行，不发送网络请求，不收集遥测数据，不上传 Vault 内容，也不写入调试日志；只操作 Vault 内的图片与插件自己的元数据 JSON。
+Fully offline and local-only: no network requests, no telemetry, no data leaves your vault, and no debug log files. The plugin only reads, moves, and deletes images inside your vault plus its own metadata JSON files.
 
-## 版权与协议
+## License & Attribution
 
-- 本项目新增及重构代码按 [Apache License 2.0](LICENSE) 发布（Copyright © 2026 JxgAI）。
-- 开发者：JxgAI
+- Original and refactored code in this project is licensed under the [Apache License, Version 2.0](LICENSE) (Copyright © 2026 JxgAI).
+- Developer: JxgAI

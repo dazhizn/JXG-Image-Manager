@@ -321,10 +321,7 @@
 	color: var(--text-normal);
 }
 
-.modal:has(.jxg-image-modal),
-.modal:has(.jxg-image-category-modal),
-.modal:has(.jxg-image-batch-index-modal),
-.modal:has(.jxg-image-insert-modal) {
+.modal.jxg-dialog {
 	width: min(820px, 92vw);
 	max-width: 92vw;
 }

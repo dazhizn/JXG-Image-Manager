@@ -26,7 +26,7 @@ for (const file of [
 	'assets/screenshots/sidebar-manager.png',
 	'assets/screenshots/image-parameters.png',
 	'README.md',
-	'README.en.md',
+	'README.zh-CN.md',
 	'LICENSE',
 	'LICENSE-THIRD-PARTY-MIT',
 	'NOTICE.md',
@@ -161,26 +161,26 @@ if (notice.includes('Apache License, Version 2.0') && notice.includes('LICENSE-T
 
 console.log('\n7. README 语言与资源引用')
 const readme = read('README.md')
-const readmeEn = read('README.en.md')
-if (/[\u4e00-\u9fff]/.test(readme)) ok('README.md 为中文默认页')
-else fail('README.md 应包含中文正文（Obsidian 社区浏览页默认渲染此文件）')
-if (readme.includes('[English](./README.en.md)')) ok('README.md 链接到英文版 README.en.md')
-else fail('README.md 语言导航未指向 README.en.md')
-if (!/[\u4e00-\u9fff]/.test(readmeEn)) ok('README.en.md 为纯英文正文')
-else fail('README.en.md 不应含中文字符')
-if (readmeEn.includes('[Chinese (Simplified)](./README.md)')) ok('README.en.md 链接到中文版 README.md')
-else fail('README.en.md 语言导航未指向 README.md')
+const readmeZh = read('README.zh-CN.md')
+if (!/[\u4e00-\u9fff]/.test(readme)) ok('README.md 为英文主页（Obsidian 社区目录要求包含英文说明）')
+else fail('README.md 不应含中文字符（英文主页，中文放在 README.zh-CN.md）')
+if (readme.includes('[Chinese (Simplified)](./README.zh-CN.md)')) ok('README.md 链接到中文版 README.zh-CN.md')
+else fail('README.md 语言导航未指向 README.zh-CN.md')
+if (/[\u4e00-\u9fff]/.test(readmeZh)) ok('README.zh-CN.md 为中文翻译')
+else fail('README.zh-CN.md 应包含中文正文')
+if (readmeZh.includes('[English](./README.md)')) ok('README.zh-CN.md 链接到英文版 README.md')
+else fail('README.zh-CN.md 语言导航未指向 README.md')
 for (const asset of ['assets/screenshots/sidebar-manager.png', 'assets/screenshots/image-parameters.png']) {
-	if (readme.includes(asset) && readmeEn.includes(asset)) ok(`中英文 README 均引用 ${asset}`)
+	if (readme.includes(asset) && readmeZh.includes(asset)) ok(`中英文 README 均引用 ${asset}`)
 	else fail(`README 缺少截图引用：${asset}`)
 }
-if (/Git Tag[：:]\s*`?\d/.test(readme) && /Git Tag:\s*`?\d/.test(readmeEn)) ok('README 的 Git Tag 无 v 前缀')
+if (/Git Tag:\s*`?\d/.test(readme) && /Git Tag[：:]\s*`?\d/.test(readmeZh)) ok('README 的 Git Tag 无 v 前缀')
 else fail('README 的 Git Tag 仍带 v 前缀')
-if (!/releases\/tag\/v/.test(readme) && !/releases\/tag\/v/.test(readmeEn)) ok('Release 链接 tag 无 v 前缀')
+if (!/releases\/tag\/v/.test(readme) && !/releases\/tag\/v/.test(readmeZh)) ok('Release 链接 tag 无 v 前缀')
 else fail('Release 链接 tag 仍带 v 前缀')
 
 console.log('\n8. 清理检查')
-for (const file of ['data.json', 'README_zh.md', 'README.zh-CN.md', 'images/ribbon-icon.svg', 'docs/侧边栏页面示例图.png', 'docs/图片参数设置.png']) {
+for (const file of ['data.json', 'README_zh.md', 'README.en.md', 'images/ribbon-icon.svg', 'docs/侧边栏页面示例图.png', 'docs/图片参数设置.png']) {
 	if (existsSync(resolve(root, file))) fail(`不应存在：${file}`)
 }
 ok('无残留旧文件与本地 data.json')
@@ -196,7 +196,7 @@ const legacyIdPatterns = [
 	'IMAGE_' + 'METADATA',
 	'LICENSE-' + 'UPST' + 'REAM-MIT'
 ]
-const scanFiles = [readme, readmeEn, read('CHANGELOG.md'), read('NOTICE.md'), read('manifest.json'), read('styles.css'), read('scripts/verify-dist.mjs')]
+const scanFiles = [readme, readmeZh, read('CHANGELOG.md'), read('NOTICE.md'), read('manifest.json'), read('styles.css'), read('scripts/verify-dist.mjs')]
 for (const file of readdirSync(resolve(root, 'src'))) {
 	if (file.endsWith('.ts')) scanFiles.push(read(`src/${file}`))
 }

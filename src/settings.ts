@@ -146,7 +146,7 @@ export class JxgImageSettingTab extends PluginSettingTab {
 		containerEl.addClass('jxg-image-manager-settings');
 		containerEl.addClass('jxg-settings-root');
 		this.renderBrand(containerEl);
-		containerEl.createEl('h2', { text: '元数据' });
+		new Setting(containerEl).setName('元数据').setHeading();
 
 		this.buildImageExtensionsSetting(new Setting(containerEl));
 		this.buildForceCategorySetting(new Setting(containerEl));
@@ -154,7 +154,7 @@ export class JxgImageSettingTab extends PluginSettingTab {
 		this.buildCleanupEmptyFoldersSetting(new Setting(containerEl));
 		this.buildCustomFieldsSetting(new Setting(containerEl));
 
-		containerEl.createEl('h3', { text: '子分类' });
+		new Setting(containerEl).setName('子分类').setHeading();
 		for (const category of this.plugin.settings.categories) {
 			this.buildCategorySetting(new Setting(containerEl), category);
 		}
@@ -240,13 +240,15 @@ export class JxgImageSettingTab extends PluginSettingTab {
 			.setName(category.isDefault ? `${category.name}（默认）` : category.name)
 			.setDesc(`文件夹：${category.folderPath}；元数据：${category.metadataPath}`)
 			.addButton((button) => button.setButtonText('编辑').onClick(() => {
-				new CategoryEditModal(this.app, '编辑分类', async (updated) => {
-					if (!updated.name) {
-						new Notice('分类名称不能为空。');
-						return;
-					}
-					await this.plugin.updateCategory(category.name, updated);
-					this.refreshTab();
+				new CategoryEditModal(this.app, '编辑分类', (updated) => {
+					void (async () => {
+						if (!updated.name) {
+							new Notice('分类名称不能为空。');
+							return;
+						}
+						await this.plugin.updateCategory(category.name, updated);
+						this.refreshTab();
+					})();
 				}, category).open();
 			}));
 

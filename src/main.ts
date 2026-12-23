@@ -5,7 +5,7 @@ import { ClassificationDB } from './db';
 import { ImageFileManager } from './file-manager';
 import { ImageBlockDragHandler } from './image-block-drag';
 import { DEFAULT_IMAGE_INSERT_OPTIONS, ImageInsertOptions, buildImageStyles, buildWrapperStyles, getPersistentImageSource, parseImageHtml } from './insert-format';
-import { BatchIndexModal, CategoryEditModal, CategorySuggestModal, ImageInsertModal, MetadataModal } from './modals';
+import { BatchIndexModal, CategoryEditModal, CategorySuggestModal, ImageInsertModal, MetadataModal, confirmAction } from './modals';
 import { DEFAULT_CATEGORY, DEFAULT_SETTINGS, JxgImageSettingTab, metadataPathForCategory, normalizeSettings } from './settings';
 import { DEFAULT_CATEGORY_NAME, ImageCategory, JxgImageSettings, MetadataEntry, MetadataFormResult, VIEW_TYPE_JXG_IMAGE } from './types';
 import { basename, categoryForPath, ensureFolder, findEntryByPath, isImagePath, normalizeVaultPath, pathInFolder } from './utils';
@@ -76,7 +76,7 @@ export default class JxgImagePlugin extends Plugin {
 	}
 
 	onunload(): void {
-		this.app.workspace.detachLeavesOfType(VIEW_TYPE_JXG_IMAGE);
+		// 不要在此 detach 视图叶子：Obsidian 会因为插件卸载把叶子重置到默认位置。
 	}
 
 	async loadSettings(): Promise<void> {
@@ -147,13 +147,15 @@ export default class JxgImagePlugin extends Plugin {
 
 	async moveImageToCategory(file: TFile): Promise<void> {
 		const source = await this.db.findByPath(this.settings.categories, file.path);
-		new CategorySuggestModal(this.app, this.settings.categories, async (target) => {
-			if (source?.category.name === target.name && pathInFolder(file.path, target.folderPath)) {
-				new Notice('图片已经在该分类中。');
-				return;
-			}
-			await this.moveImageFileToCategory(file, target, source?.entry?.fileName);
-			new Notice('图片已移动到目标分类。');
+		new CategorySuggestModal(this.app, this.settings.categories, (target) => {
+			void (async () => {
+				if (source?.category.name === target.name && pathInFolder(file.path, target.folderPath)) {
+					new Notice('图片已经在该分类中。');
+					return;
+				}
+				await this.moveImageFileToCategory(file, target, source?.entry?.fileName);
+				new Notice('图片已移动到目标分类。');
+			})();
 		}, '选择目标分类').open();
 	}
 
@@ -173,7 +175,7 @@ export default class JxgImagePlugin extends Plugin {
 		await this.forgetInsertOptions(path);
 		const file = this.app.vault.getAbstractFileByPath(path);
 		if (file) {
-			await this.app.vault.delete(file);
+			await this.app.fileManager.trashFile(file);
 		}
 		this.movingPaths.delete(path);
 		await this.updateDatabaseIndex();
@@ -469,23 +471,25 @@ export default class JxgImagePlugin extends Plugin {
 
 	async createCategory(): Promise<void> {
 		return new Promise((resolve) => {
-			new CategoryEditModal(this.app, '新增分类', async (category) => {
-				if (!category.name) {
-					new Notice('分类名称不能为空。');
+			new CategoryEditModal(this.app, '新增分类', (category) => {
+				void (async () => {
+					if (!category.name) {
+						new Notice('分类名称不能为空。');
+						resolve();
+						return;
+					}
+					if (this.settings.categories.some((item) => item.name === category.name)) {
+						new Notice('分类名称已存在。');
+						resolve();
+						return;
+					}
+					await this.addCategory({
+						...category,
+						folderPath: category.folderPath || `_images/${category.name}`,
+						metadataPath: category.metadataPath || metadataPathForCategory(category.name),
+					});
 					resolve();
-					return;
-				}
-				if (this.settings.categories.some((item) => item.name === category.name)) {
-					new Notice('分类名称已存在。');
-					resolve();
-					return;
-				}
-				await this.addCategory({
-					...category,
-					folderPath: category.folderPath || `_images/${category.name}`,
-					metadataPath: category.metadataPath || metadataPathForCategory(category.name),
-				});
-				resolve();
+				})();
 			}).open();
 		});
 	}
@@ -542,13 +546,14 @@ export default class JxgImagePlugin extends Plugin {
 				}
 			}
 		} else if (mode === 'files') {
-			if (!window.confirm('确认删除该分类下所有图片？此操作不可撤销。')) {
+			const confirmed = await confirmAction(this.app, '删除分类图片', '确认删除该分类下所有图片？此操作不可撤销。', '删除');
+			if (!confirmed) {
 				return;
 			}
 			for (const path of Object.keys(store)) {
 				const file = this.app.vault.getAbstractFileByPath(path);
 				if (file) {
-					await this.app.vault.delete(file);
+					await this.app.fileManager.trashFile(file);
 				}
 			}
 		}

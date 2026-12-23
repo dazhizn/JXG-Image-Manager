@@ -375,8 +375,8 @@ export class JxgImageView extends ItemView {
 		}
 		const body = card.createDiv({ cls: 'jxg-image-card-body' });
 		body.createEl('strong', { text: item.entry.fileName || item.path });
-		body.createEl('div', { text: `分类：${item.category.name}` });
-		body.createEl('div', { text: item.path, cls: 'jxg-image-path' });
+		body.createDiv({ text: `分类：${item.category.name}` });
+		body.createDiv({ text: item.path, cls: 'jxg-image-path' });
 		body.createEl('p', { text: item.entry.description || '无描述' });
 		const keywords = body.createDiv({ cls: 'jxg-image-keywords' });
 		const usedKeywordColors = new Set<number>();
@@ -497,16 +497,18 @@ export class JxgImageView extends ItemView {
 			new Notice('请先选择图片。');
 			return;
 		}
-		new ConfirmModal(this.app, '批量删除图片', `确认删除 ${paths.length} 张图片及其元数据记录？`, '批量删除', async () => {
-			const entries = await this.host.db.allEntries(this.host.settings.categories);
-			for (const path of paths) {
-				const entry = entries.find((item) => item.path === path);
-				if (entry) {
-					await this.host.deleteImageAndMetadata(entry.category, path);
+		new ConfirmModal(this.app, '批量删除图片', `确认删除 ${paths.length} 张图片及其元数据记录？`, '批量删除', () => {
+			void (async () => {
+				const entries = await this.host.db.allEntries(this.host.settings.categories);
+				for (const path of paths) {
+					const entry = entries.find((item) => item.path === path);
+					if (entry) {
+						await this.host.deleteImageAndMetadata(entry.category, path);
+					}
 				}
-			}
-			this.selectedPaths.clear();
-			await this.render();
+				this.selectedPaths.clear();
+				await this.render();
+			})();
 		}).open();
 	}
 

@@ -1,7 +1,7 @@
 {
 	"id": "jxg-image-manager",
 	"name": "JXG Image Manager",
-	"version": "3.0.4",
+	"version": "3.0.5",
 	"minAppVersion": "1.7.2",
 	"description": "Organize images by category, keyword, and metadata, and insert them with customizable HTML and CSS formatting.",
 	"author": "JxgAI",

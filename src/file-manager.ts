@@ -1,4 +1,5 @@
 import { App, Notice, TFile } from 'obsidian';
+import { confirmAction } from './modals';
 import { ConflictStrategy, ImageCategory } from './types';
 import { basenameWithoutExtension, dirname, ensureFolder, getAvailablePath, normalizeVaultPath } from './utils';
 
@@ -18,7 +19,12 @@ export class ImageFileManager {
 			if (strategy === 'rename') {
 				targetPath = await getAvailablePath(this.app.vault, targetPath);
 			} else if (strategy === 'ask') {
-				const shouldOverwrite = window.confirm(`目标文件已存在：${targetPath}\n是否覆盖？选择“取消”将自动添加数字后缀。`);
+				const shouldOverwrite = await confirmAction(
+					this.app,
+					'文件已存在',
+					`目标文件已存在：${targetPath}\n是否覆盖？选择“取消”将自动添加数字后缀。`,
+					'覆盖',
+				);
 				if (!shouldOverwrite) {
 					targetPath = await getAvailablePath(this.app.vault, targetPath);
 				}
@@ -38,7 +44,7 @@ export class ImageFileManager {
 
 	async cleanupEmptyFolder(originalPath: string): Promise<void> {
 		const folderPath = dirname(originalPath);
-		if (!folderPath || folderPath === '.obsidian') {
+		if (!folderPath || folderPath === this.app.vault.configDir) {
 			return;
 		}
 		const folder = this.app.vault.getFolderByPath(folderPath);
@@ -46,7 +52,7 @@ export class ImageFileManager {
 			return;
 		}
 		try {
-			await this.app.vault.delete(folder);
+			await this.app.fileManager.trashFile(folder);
 		} catch (error) {
 			console.error(error);
 		}

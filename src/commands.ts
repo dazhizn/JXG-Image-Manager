@@ -30,7 +30,9 @@ export function registerCommands(plugin: CommandHost): void {
 	plugin.addCommand({
 		id: 'add-image-meta',
 		name: '添加图片元数据',
-		callback: () => chooseImage(plugin, (file) => plugin.processImage(file, true)),
+		callback: () => chooseImage(plugin, (file) => {
+			void plugin.processImage(file, true);
+		}),
 	});
 
 	plugin.addCommand({
@@ -99,7 +101,9 @@ export function registerCommands(plugin: CommandHost): void {
 	plugin.addCommand({
 		id: 'move-image-to-category',
 		name: '移动图片到其他分类',
-		callback: () => chooseImage(plugin, (file) => plugin.moveImageToCategory(file)),
+		callback: () => chooseImage(plugin, (file) => {
+			void plugin.moveImageToCategory(file);
+		}),
 	});
 
 	plugin.addCommand({
@@ -237,12 +241,14 @@ function extractImageFiles(plugin: CommandHost, editor: Editor, ctx: MarkdownVie
 function copyMetadata(plugin: CommandHost): void {
 	new TextChoiceModal(plugin.app, ['all', 'category'], { all: '所有分类', category: '选择分类' }, (scope) => {
 		const chooseFormat = (categoryName?: string): void => {
-			new TextChoiceModal(plugin.app, ['markdown', 'json'], { markdown: 'Markdown 表格', json: 'JSON' }, async (format) => {
-				const entries = await plugin.db.allEntries(plugin.settings.categories);
-				const filtered = categoryName ? entries.filter((entry) => entry.category.name === categoryName) : entries;
-				const text = format === 'markdown' ? entriesToMarkdown(filtered) : entriesToJson(filtered);
-				await navigator.clipboard.writeText(text);
-				new Notice(`已复制 ${filtered.length} 条图片元数据。`);
+			new TextChoiceModal(plugin.app, ['markdown', 'json'], { markdown: 'Markdown 表格', json: 'JSON' }, (format) => {
+				void (async () => {
+					const entries = await plugin.db.allEntries(plugin.settings.categories);
+					const filtered = categoryName ? entries.filter((entry) => entry.category.name === categoryName) : entries;
+					const text = format === 'markdown' ? entriesToMarkdown(filtered) : entriesToJson(filtered);
+					await navigator.clipboard.writeText(text);
+					new Notice(`已复制 ${filtered.length} 条图片元数据。`);
+				})();
 			}, '选择输出格式').open();
 		};
 
