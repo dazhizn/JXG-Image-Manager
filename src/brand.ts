@@ -26,6 +26,10 @@
 import { addIcon } from 'obsidian';
 
 export const JXG_BRAND_NAME = '觉醒谷 JxgAI';
+/** 界面统一显示名：与 manifest 的 name 保持一致，Ribbon 提示、视图页签、面板与设置页品牌区、命令名共用同一常量。 */
+export const JXG_PLUGIN_TITLE = 'JXG Image Manager';
+/** 左侧 Ribbon 图标提示文案，保持短名称便于悬浮提示阅读。 */
+export const JXG_RIBBON_TITLE = 'JXG Image 管理';
 export const JXG_BRAND_ICON_ID = 'jxg-image-library-icon';
 
 // 图形唯一来源：单张照片（山 + 太阳），24x24 坐标空间；currentColor 保证标签页图标跟随主题。

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.3-blue?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-3.0.4-blue?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="开源协议">
 </p>
 
@@ -18,7 +18,7 @@
 开发者：JxgAI  
 觉醒谷创始人：大智  
 
-正式版本：**3.0.3** · Git Tag：`3.0.3`  
+正式版本：**3.0.4** · Git Tag：`3.0.4`  
 仓库：https://github.com/dazhizn/jxg-image-manager
 
 ## 目录
@@ -66,7 +66,7 @@
 
 ### 手动安装
 
-1. 从 [3.0.3 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.3) 下载 `main.js`、`manifest.json`、`styles.css`。
+1. 从 [3.0.4 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.4) 下载 `main.js`、`manifest.json`、`styles.css`。
 2. 复制到 `<Vault>/.obsidian/plugins/jxg-image-manager/`。
 3. 重启 Obsidian，在「设置 → 第三方插件」中启用 **JXG Image Manager**。
 
@@ -74,7 +74,7 @@
 
 ## 快速开始
 
-1. 启用后点击左侧 Ribbon 图标，或运行命令「打开图片管理器」。
+1. 启用后点击左侧 Ribbon 图标，或运行命令「打开 JXG Image Manager」。
 2. 在「设置 → 元数据」中查看默认分类或新增分类（图片文件夹与元数据路径会自动对应）。
 3. 将图片拖入 Vault，按提示选择分类并填写文件名、描述、关键词。
 4. 保存后图片自动移入分类文件夹；在侧边栏点击分类文件夹即可查看图片卡片。
@@ -95,7 +95,7 @@
 
 | 命令 | 说明 |
 |------|------|
-| **打开图片管理器** | 打开侧边栏管理视图 |
+| **打开 JXG Image Manager** | 打开侧边栏管理视图 |
 | **添加图片元数据** | 手动选择图片并录入元数据 |
 | **为当前笔记中的图片添加元数据** | 提取当前笔记或选区中的图片链接并处理 |
 | **编辑当前图片的元数据** | 活动文件为图片时编辑其元数据 |
@@ -155,7 +155,7 @@
 
 ## 版本与更新日志
 
-正式版本：**3.0.3**（Git Tag `3.0.3`）。  
+正式版本：**3.0.4**（Git Tag `3.0.4`）。  
 完整变更见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 开发

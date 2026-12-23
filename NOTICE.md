@@ -5,4 +5,4 @@
 ## License
 
 - Project code in this repository is licensed under the **Apache License, Version 2.0** (Copyright 2026 JxgAI); see [LICENSE](LICENSE).
-- Third-party license text is preserved unchanged in [LICENSE-THIRD-PARTY-MIT](LICENSE-THIRD-PARTY-MIT).
+- Third-party MIT license terms are included in [LICENSE-THIRD-PARTY-MIT](LICENSE-THIRD-PARTY-MIT); copyright attribution: JxgAI.

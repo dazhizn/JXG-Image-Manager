@@ -11,6 +11,21 @@
 **JXG Image Manager** · 觉醒谷 Image 管理助手  
 开发者：JxgAI · 觉醒谷创始人：大智
 
+## [3.0.4] - 2026-12-23
+
+上架前修复与规范版：修复设置页品牌卡片样式，统一界面显示名，规范命令 ID 与许可说明。
+
+### 修复
+
+- **设置页品牌卡片样式**：品牌样式改为不依赖旧版 `display()` 才添加的容器类，并新增声明式品牌行的 `.setting-item` 重置规则，修复 Obsidian 1.13+ 设置页品牌卡片退化为默认设置行的问题。
+- **界面显示名统一**：新增 `JXG_PLUGIN_TITLE`（`JXG Image Manager`）与 `JXG_RIBBON_TITLE`（`JXG Image 管理`），统一 Ribbon、视图页签、面板标题、设置页卡片、品牌设置项与打开命令名。
+- **命令 ID 规范**：移除命令 ID 中的插件 ID 字样（`open-jxg-image-manager` → `open-image-manager`、`add-jxg-image` → `add-image-meta`、`edit-current-jxg-image` → `edit-image-meta`、`rescan-jxg-image-consistency` → `rescan-consistency`、`copy-jxg-image-text` → `copy-image-text`），符合社区插件提交要求。
+
+### 变更
+
+- **许可说明**：`LICENSE-THIRD-PARTY-MIT` 版权人标注为 `JxgAI`（以项目方要求为准），同步更新 `NOTICE.md` 与 `scripts/verify-dist.mjs` 校验。
+- **版本**：`manifest.json`、`package.json`、`package-lock.json`、`versions.json` 与中英文 README 统一为 `3.0.4`。
+
 ## [3.0.3] - 2026-12-23
 
 社区插件市场上架对齐整改版：对齐 Obsidian 社区审核规范与参考项目结构，功能与数据结构不变。

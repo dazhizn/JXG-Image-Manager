@@ -1,5 +1,5 @@
 import { ItemView, Menu, Notice, setIcon, TFile, WorkspaceLeaf } from 'obsidian';
-import { JXG_BRAND_ICON_ID } from './brand';
+import { JXG_BRAND_ICON_ID, JXG_PLUGIN_TITLE } from './brand';
 import { ClassificationDB } from './db';
 import { CategorySuggestModal, ConfirmModal } from './modals';
 import { CategorizedEntry, ImageCategory, JxgImageSettings, VIEW_TYPE_JXG_IMAGE } from './types';
@@ -40,7 +40,7 @@ export class JxgImageView extends ItemView {
 	}
 
 	getDisplayText(): string {
-		return '觉醒谷 Image 管理助手';
+		return JXG_PLUGIN_TITLE;
 	}
 
 	getIcon(): string {
@@ -169,7 +169,7 @@ export class JxgImageView extends ItemView {
 		const logo = brand.createSpan({ cls: 'jxg-image-brand-logo' });
 		setIcon(logo, JXG_BRAND_ICON_ID);
 		const text = brand.createDiv({ cls: 'jxg-image-brand-text' });
-		text.createDiv({ cls: 'jxg-image-brand-title', text: '觉醒谷 Image 管理助手' });
+		text.createDiv({ cls: 'jxg-image-brand-title', text: JXG_PLUGIN_TITLE });
 		text.createDiv({ cls: 'jxg-image-brand-subtitle', text: 'Image 分类整理与智能添加' });
 		const settingsButton = row.createEl('button', {
 			cls: 'clickable-icon jxg-image-header-settings',

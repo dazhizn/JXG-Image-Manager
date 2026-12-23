@@ -1,4 +1,5 @@
 import { Editor, EditorPosition, MarkdownFileInfo, MarkdownView, Notice, Plugin, TFile } from 'obsidian';
+import { JXG_PLUGIN_TITLE } from './brand';
 import { ClassificationDB } from './db';
 import { entriesToJson, entriesToMarkdown } from './export';
 import { ImageInsertOptions, parseImageHtml } from './insert-format';
@@ -19,15 +20,15 @@ export interface CommandHost extends Plugin {
 
 export function registerCommands(plugin: CommandHost): void {
 	plugin.addCommand({
-		id: 'open-jxg-image-manager',
-		name: '打开图片管理器',
+		id: 'open-image-manager',
+		name: `打开 ${JXG_PLUGIN_TITLE}`,
 		callback: () => {
 			void plugin.activateView();
 		},
 	});
 
 	plugin.addCommand({
-		id: 'add-jxg-image',
+		id: 'add-image-meta',
 		name: '添加图片元数据',
 		callback: () => chooseImage(plugin, (file) => plugin.processImage(file, true)),
 	});
@@ -81,7 +82,7 @@ export function registerCommands(plugin: CommandHost): void {
 	});
 
 	plugin.addCommand({
-		id: 'edit-current-jxg-image',
+		id: 'edit-image-meta',
 		name: '编辑当前图片的元数据',
 		checkCallback: (checking) => {
 			const active = plugin.app.workspace.getActiveFile();
@@ -102,7 +103,7 @@ export function registerCommands(plugin: CommandHost): void {
 	});
 
 	plugin.addCommand({
-		id: 'rescan-jxg-image-consistency',
+		id: 'rescan-consistency',
 		name: '重新扫描所有分类的一致性',
 		callback: () => {
 			void rescanConsistency(plugin.app, plugin.db, plugin.settings.categories, plugin.settings.imageExtensions);
@@ -110,7 +111,7 @@ export function registerCommands(plugin: CommandHost): void {
 	});
 
 	plugin.addCommand({
-		id: 'copy-jxg-image-text',
+		id: 'copy-image-text',
 		name: '复制元数据为纯文本',
 		callback: () => copyMetadata(plugin),
 	});

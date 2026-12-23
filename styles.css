@@ -1297,8 +1297,16 @@ body img.is-jxg-drag-source {
 	}
 }
 
+/* 1.13+ 声明式设置：自定义品牌行占满整行、去掉默认列表行样式 */
+.setting-item.jxg-image-manager-settings-brand-row {
+	display: block;
+	padding: 0;
+	border: none;
+	background-color: transparent;
+}
+
 /* 设置页顶部品牌卡片：与 GPT Image 创作助手设置页排版一致 */
-.jxg-image-manager-settings .jxg-settings-brand {
+.jxg-settings-brand {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -1308,7 +1316,7 @@ body img.is-jxg-drag-source {
 	border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.jxg-image-manager-settings .jxg-settings-logo {
+.jxg-settings-logo {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -1321,29 +1329,29 @@ body img.is-jxg-drag-source {
 	box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
 }
 
-.jxg-image-manager-settings .jxg-settings-logo svg {
+.jxg-settings-logo svg {
 	width: 29px;
 	height: 29px;
 }
 
-.jxg-image-manager-settings .jxg-settings-brand-text {
+.jxg-settings-brand-text {
 	min-width: 0;
 }
 
-.jxg-image-manager-settings .jxg-settings-title {
+.jxg-settings-title {
 	font-size: 1.25em;
 	font-weight: 700;
 	line-height: 1.3;
 	color: var(--text-normal);
 }
 
-.jxg-image-manager-settings .jxg-settings-subtitle {
+.jxg-settings-subtitle {
 	margin-top: 2px;
 	font-size: var(--font-ui-small);
 	color: var(--text-muted);
 }
 
-.jxg-image-manager-settings .jxg-settings-meta {
+.jxg-settings-meta {
 	display: flex;
 	align-items: center;
 	flex-basis: 100%;
@@ -1352,7 +1360,7 @@ body img.is-jxg-drag-source {
 	color: var(--text-faint);
 }
 
-.jxg-image-manager-settings .jxg-settings-pill {
+.jxg-settings-pill {
 	padding: 1px 8px;
 	border: 1px solid var(--background-modifier-border);
 	border-radius: 999px;
@@ -1360,7 +1368,7 @@ body img.is-jxg-drag-source {
 	line-height: 1.5;
 }
 
-.jxg-image-manager-settings .jxg-settings-pill.is-ok {
+.jxg-settings-pill.is-ok {
 	color: var(--text-success);
 	border-color: color-mix(in srgb, var(--text-success) 35%, transparent);
 }

@@ -1,5 +1,5 @@
 import { Editor, EditorChange, EditorPosition, MarkdownFileInfo, MarkdownView, Menu, Notice, Plugin, TAbstractFile, TFile, TFolder } from 'obsidian';
-import { applyJxgRibbonIcon, registerJxgIcon } from './brand';
+import { applyJxgRibbonIcon, registerJxgIcon, JXG_RIBBON_TITLE } from './brand';
 import { registerCommands } from './commands';
 import { ClassificationDB } from './db';
 import { ImageFileManager } from './file-manager';
@@ -62,7 +62,7 @@ export default class JxgImagePlugin extends Plugin {
 
 		registerJxgIcon();
 		this.registerView(VIEW_TYPE_JXG_IMAGE, (leaf) => new JxgImageView(leaf, this));
-		const ribbonIconEl = this.addRibbonIcon('image', '觉醒谷 Image 管理助手', () => {
+		const ribbonIconEl = this.addRibbonIcon('image', JXG_RIBBON_TITLE, () => {
 			void this.activateView();
 		});
 		applyJxgRibbonIcon(ribbonIconEl);

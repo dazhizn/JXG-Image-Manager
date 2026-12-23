@@ -1,5 +1,5 @@
 import { App, Notice, PluginSettingTab, setIcon, Setting, type SettingDefinitionItem, type SettingGroupItem } from 'obsidian';
-import { JXG_BRAND_ICON_ID } from './brand';
+import { JXG_BRAND_ICON_ID, JXG_PLUGIN_TITLE } from './brand';
 import JxgImagePlugin from './main';
 import { CategoryEditModal, ConfirmModal, TextChoiceModal } from './modals';
 import { DEFAULT_CATEGORY_NAME, ImageCategory, JxgImageSettings } from './types';
@@ -75,7 +75,7 @@ export class JxgImageSettingTab extends PluginSettingTab {
 		return [
 			{
 				id: 'brand',
-				name: 'JXG Image Manager',
+				name: JXG_PLUGIN_TITLE,
 				searchable: false,
 				render: (setting) => this.buildBrandSetting(setting),
 			},
@@ -290,7 +290,7 @@ export class JxgImageSettingTab extends PluginSettingTab {
 		const logo = brand.createDiv({ cls: 'jxg-settings-logo' });
 		setIcon(logo, JXG_BRAND_ICON_ID);
 		const text = brand.createDiv({ cls: 'jxg-settings-brand-text' });
-		text.createDiv({ cls: 'jxg-settings-title', text: '觉醒谷 Image 管理助手' });
+		text.createDiv({ cls: 'jxg-settings-title', text: JXG_PLUGIN_TITLE });
 		text.createDiv({ cls: 'jxg-settings-subtitle', text: '在 Obsidian 中按分类、关键词与元数据整理图片，并支持自定义格式智能添加。' });
 		const meta = brand.createDiv({ cls: 'jxg-settings-meta' });
 		meta.createSpan({ text: `版本 ${this.plugin.manifest.version} · 作者 ${this.plugin.manifest.author}` });

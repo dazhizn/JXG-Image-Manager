@@ -151,9 +151,9 @@ if (license.includes('Apache License') && license.includes('Version 2.0') && lic
 	ok('LICENSE 为 Apache License 2.0 全文')
 } else fail('LICENSE 缺少 Apache License 2.0 文本')
 const thirdParty = read('LICENSE-THIRD-PARTY-MIT')
-if (thirdParty.includes('MIT License') && thirdParty.includes('Copyright (c) 2026') && thirdParty.includes('of this software')) {
-	ok('LICENSE-THIRD-PARTY-MIT 保留 MIT 版权与许可声明')
-} else fail('LICENSE-THIRD-PARTY-MIT 缺少 MIT 版权与许可声明')
+if (thirdParty.includes('MIT License') && thirdParty.includes('Copyright (c) 2026 JxgAI') && thirdParty.includes('of this software')) {
+	ok('LICENSE-THIRD-PARTY-MIT 保留 MIT 许可与 JxgAI 版权声明')
+} else fail('LICENSE-THIRD-PARTY-MIT 缺少 MIT 许可或 JxgAI 版权声明')
 const notice = read('NOTICE.md')
 if (notice.includes('Apache License, Version 2.0') && notice.includes('LICENSE-THIRD-PARTY-MIT')) {
 	ok('NOTICE.md 说明 Apache-2.0 与第三方 MIT 声明')
