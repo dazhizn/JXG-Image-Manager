@@ -8,7 +8,7 @@
 
 每次正式发布需同步更新：`manifest.json`、`package.json`、`package-lock.json`、`versions.json`、`CHANGELOG.md`，并创建与版本号一致的 Git Tag（`3.0.2`）和 GitHub Release（`V3.0.2`）。
 
-**JXG Image Manager** · 觉醒谷 Image 管理助手  
+**JXG Image Manager** · JXG Image 管理  
 开发者：JxgAI · 觉醒谷创始人：大智
 
 ## [3.0.4] - 2026-12-23

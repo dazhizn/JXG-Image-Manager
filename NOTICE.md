@@ -1,6 +1,6 @@
 # NOTICE
 
-**JXG Image Manager / 觉醒谷 Image 管理助手** — Developer: JxgAI; Founder of 觉醒谷: 大智
+**JXG Image Manager / JXG Image 管理** — Developer: JxgAI; Founder of 觉醒谷: 大智
 
 ## License
 

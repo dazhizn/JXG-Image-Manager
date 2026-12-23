@@ -7,14 +7,14 @@
 
 [English](./README.en.md) · 简体中文
 
-<p align="center"><strong>觉醒谷 Image 管理助手</strong></p>
+<p align="center"><strong>JXG Image 管理</strong></p>
 
 <p align="center">在 Obsidian 中按分类、关键词和元数据整理图片，并以自定义 HTML+CSS 格式添加到笔记。</p>
 
 ---
 
 **JXG Image Manager**  
-觉醒谷 Image 管理助手  
+JXG Image 管理  
 开发者：JxgAI  
 觉醒谷创始人：大智  
 
