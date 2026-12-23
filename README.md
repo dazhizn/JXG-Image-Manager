@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.5-blue?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-3.0.6-blue?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License">
 </p>
 
@@ -14,7 +14,7 @@ English · [Chinese (Simplified)](./README.zh-CN.md)
 **JXG Image Manager**  
 Developer: JxgAI  
 
-Release: **3.0.5** · Git Tag: `3.0.5`  
+Release: **3.0.6** · Git Tag: `3.0.6`  
 Repository: https://github.com/dazhizn/jxg-image-manager
 
 ## Contents
@@ -60,7 +60,7 @@ Repository: https://github.com/dazhizn/jxg-image-manager
 
 ## Installation
 
-1. Download `main.js`, `manifest.json`, and `styles.css` from the [3.0.5 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.5).
+1. Download `main.js`, `manifest.json`, and `styles.css` from the [3.0.6 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.6).
 2. Copy them into `<Vault>/.obsidian/plugins/jxg-image-manager/`.
 3. Reload Obsidian and enable **JXG Image Manager** in **Settings → Community plugins**.
 
@@ -146,7 +146,7 @@ A `.bak` backup is written before each JSON update.
 
 ## Version & Changelog
 
-Release: **3.0.5** (Git Tag `3.0.5`).  
+Release: **3.0.6** (Git Tag `3.0.6`).  
 See [CHANGELOG.md](CHANGELOG.md) for full details.
 
 ## Development

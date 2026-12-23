@@ -1,4 +1,5 @@
-.jxg-image-view {
+/* 覆盖 Obsidian 核心 .workspace-leaf-content .view-content 默认内边距，使头部间距与其他插件面板一致 */
+.workspace-leaf-content .view-content.jxg-image-view {
 	padding: 0;
 }
 

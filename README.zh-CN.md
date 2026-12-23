@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.5-blue?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-3.0.6-blue?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="开源协议">
 </p>
 
@@ -18,7 +18,7 @@ JXG Image 管理
 开发者：JxgAI  
 觉醒谷创始人：大智  
 
-正式版本：**3.0.5** · Git Tag：`3.0.5`  
+正式版本：**3.0.6** · Git Tag：`3.0.6`  
 仓库：https://github.com/dazhizn/jxg-image-manager
 
 ## 目录
@@ -66,7 +66,7 @@ JXG Image 管理
 
 ### 手动安装
 
-1. 从 [3.0.5 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.5) 下载 `main.js`、`manifest.json`、`styles.css`。
+1. 从 [3.0.6 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.6) 下载 `main.js`、`manifest.json`、`styles.css`。
 2. 复制到 `<Vault>/.obsidian/plugins/jxg-image-manager/`。
 3. 重启 Obsidian，在「设置 → 第三方插件」中启用 **JXG Image Manager**。
 
@@ -155,7 +155,7 @@ JXG Image 管理
 
 ## 版本与更新日志
 
-正式版本：**3.0.5**（Git Tag `3.0.5`）。  
+正式版本：**3.0.6**（Git Tag `3.0.6`）。  
 完整变更见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 开发

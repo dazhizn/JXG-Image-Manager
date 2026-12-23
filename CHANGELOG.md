@@ -11,6 +11,15 @@
 **JXG Image Manager** · JXG Image 管理  
 开发者：JxgAI · 觉醒谷创始人：大智
 
+## [3.0.6] - 2026-12-23
+
+侧边栏头部间距与同工作区其他插件面板对齐。
+
+### 修复
+
+- **顶部品牌栏间距**：将 `.jxg-image-view` 的 padding 重置规则提升为 `.workspace-leaf-content .view-content.jxg-image-view`，覆盖 Obsidian 核心 `.workspace-leaf-content .view-content` 默认的 12px 内边距；品牌图标现在与相邻插件面板同为 14px 缩进与顶部留白。
+- **版本**：`manifest.json`、`package.json`、`package-lock.json`、`versions.json` 与中英文 README 统一为 `3.0.6`。
+
 ## [3.0.5] - 2026-12-23
 
 社区目录审核修复版：清除 CSS `:has` 警告并满足英文 README 要求。
