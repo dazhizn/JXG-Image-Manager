@@ -1,22 +1,21 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.6-blue?style=flat-square" alt="Version">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="开源协议">
+  <img src="https://img.shields.io/badge/version-3.0.6-8a817c?style=flat-square&labelColor=3f3b38" alt="版本 3.0.6">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="Apache 2.0 协议">
+  <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 及以上">
 </p>
 
 <h1 align="center">JXG Image Manager</h1>
 
+<p align="center"><strong>JXG · 觉醒谷</strong> — 在 Obsidian 中按分类、关键词和元数据整理图片，并以自定义 HTML + CSS 格式添加到笔记。</p>
+
 [English](./README.md) · 简体中文
-
-<p align="center"><strong>JXG Image 管理</strong></p>
-
-<p align="center">在 Obsidian 中按分类、关键词和元数据整理图片，并以自定义 HTML+CSS 格式添加到笔记。</p>
 
 ---
 
 **JXG Image Manager**  
 JXG Image 管理  
 开发者：JxgAI  
-觉醒谷创始人：大智  
+品牌：JXG · 觉醒谷  
 
 正式版本：**3.0.6** · Git Tag：`3.0.6`  
 仓库：https://github.com/dazhizn/jxg-image-manager

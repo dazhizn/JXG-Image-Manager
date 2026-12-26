@@ -1,13 +1,14 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.6-blue?style=flat-square" alt="Version">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License">
+  <img src="https://img.shields.io/badge/version-3.0.6-8a817c?style=flat-square&labelColor=3f3b38" alt="Version 3.0.6">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="License Apache 2.0">
+  <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 or later">
 </p>
 
 <h1 align="center">JXG Image Manager</h1>
 
-English · [Chinese (Simplified)](./README.zh-CN.md)
+<p align="center"><strong>JXG · 觉醒谷</strong> — organize images in Obsidian by category, keyword, and metadata, and add them to notes with custom HTML + CSS formatting.</p>
 
-<p align="center">Organize images in Obsidian by category, keyword, and metadata — and add them to notes with custom HTML+CSS formatting.</p>
+English · [Chinese (Simplified)](./README.zh-CN.md)
 
 ---
 
